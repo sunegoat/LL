@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미소녀 절대 사절합니다! - 공식 설정 위키</title>
+    <style>
+        :root {
+            --primary-color: #ffb7c5;
+            --secondary-color: #a2d2ff;
+            --accent-color: #6a0572;
+            --bg-color: #fcfcfc;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --inner-heart-bg: #fff0f3;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* 페이지 전환용 스타일 */
+        #wiki-page { display: block; }
+        #prologue-page { display: none; background-color: #1a1a1a; min-height: 100vh; color: white; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { font-size: 2.8rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        header p { font-size: 1.2rem; opacity: 0.9; font-weight: 300; }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a { text-decoration: none; color: var(--text-color); font-weight: bold; transition: color 0.3s; cursor: pointer; }
+        nav a:hover { color: var(--primary-color); }
+
+        section { margin-bottom: 5rem; }
+        h2 { border-left: 6px solid var(--primary-color); padding-left: 1rem; margin-bottom: 1.5rem; color: #444; font-size: 1.8rem; }
+        h3 { color: #555; margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+
+        .info-box { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 1rem; color: var(--text-color); }
+        .info-box strong { color: var(--accent-color); }
+        .shrine-box { background: #fff5f5; border: 2px dashed #ff8a80; padding: 1.5rem; border-radius: 15px; margin-top: 1rem; position: relative; color: var(--text-color); }
+
+        /* 캐릭터 카드 스타일 */
+        .character-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .char-card { background: var(--card-bg); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.08); display: flex; flex-direction: column; transition: transform 0.3s; }
+        .char-card:hover { transform: translateY(-5px); }
+        
+        .img-container { position: relative; width: 100%; height: 380px; overflow: hidden; border-bottom: 5px solid var(--primary-color); }
+        .char-img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s ease; }
+        .ts-img { position: absolute; top: 0; left: 0; opacity: 0; }
+        .ts-active .male-img { opacity: 0; }
+        .ts-active .ts-img { opacity: 1; }
+
+        .char-info { padding: 1.5rem; flex-grow: 1; color: var(--text-color); }
+        .char-info h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; border: none; }
+        .tag { font-size: 0.8rem; padding: 3px 10px; border-radius: 6px; background: #f0f0f0; color: #666; font-weight: normal; }
+
+        .btn-group { display: flex; flex-direction: column; }
+        .action-btn { border: none; padding: 12px; width: 100%; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background 0.3s; }
+        .heart-btn { background: var(--primary-color); color: white; border-bottom: 1px solid rgba(255,255,255,0.3); }
+        .ts-btn { background: #6a0572; color: white; }
+
+        .inner-heart { display: none; padding: 1.5rem; background-color: var(--inner-heart-bg); border-top: 1px dashed var(--primary-color); font-size: 0.95rem; color: #d81b60; animation: fadeIn 0.4s; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 학사 일정 스타일 */
+        .calendar-wrapper { display: grid; gap: 25px; }
+        .semester-title { background: #f0f4f8; padding: 12px 20px; border-radius: 10px; font-weight: bold; color: #2c3e50; border-left: 10px solid var(--secondary-color); font-size: 1.2rem; }
+        .calendar-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin-bottom: 1.5rem; color: var(--text-color); }
+        .calendar-table th, .calendar-table td { padding: 1.2rem; border: 1px solid #f0f0f0; text-align: left; }
+        .calendar-table th { background-color: #fafafa; color: #888; width: 85px; text-align: center; font-size: 0.9rem; }
+        .event-tag { display: inline-block; padding: 3px 10px; border-radius: 5px; font-size: 0.75rem; font-weight: bold; margin-bottom: 6px; }
+        .tag-main { background: #ffe4e8; color: #ff4d6d; }
+        .tag-study { background: #e3f2fd; color: #1e88e5; }
+        .tag-daily { background: #f5f5f5; color: #757575; }
+        .tag-climax { background: #6a0572; color: white; }
+        .event-title { font-weight: bold; display: block; font-size: 1.1rem; color: #333; margin-bottom: 4px; }
+        .event-desc { font-size: 0.95rem; color: #666; line-height: 1.5; margin: 0; }
+
+        /* 웹툰 뷰어 전용 스타일 */
+        .prologue-nav { 
+            position: sticky; top: 0; width: 100%; background: rgba(0,0,0,0.9); 
+            padding: 15px 0; text-align: center; z-index: 200; border-bottom: 1px solid #333;
+        }
+        .back-btn { background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .webtoon-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; }
+        .webtoon-img { width: 100%; height: auto; display: block; }
+
+        footer { text-align: center; padding: 3rem; color: #aaa; border-top: 1px solid #eee; margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+<div id="wiki-page">
+    <header>
+        <h1>미소녀 절대 사절합니다!</h1>
+        <p>~ 반품 불가인 미소녀들이 내 조용한 아싸 라이프를 방해해서 곤란하다만 ~</p>
+    </header>
+
+    <nav>
+        <a href="#synopsis">시놉시스</a>
+        <a href="#characters">등장인물</a>
+        <a onclick="switchTo('prologue')" style="color: #d81b60;">📖 프롤로그 웹툰</a>
+        <a href="#world">세계관</a>
+        <a href="#calendar">학사일정</a>
+    </nav>
+
+    <div class="container">
+        <section id="synopsis">
+            <h2>시놉시스</h2>
+            <div class="info-box">
+                <p>당신은 러브코미디 라노벨의 <strong>경박한 절친 엑스트라</strong>에 빙의했습니다. 원작 주인공 '쇼이치로'는 히로인들의 겉모습만 보며 하렘 라이프를 즐기지만, 그녀들은 각자 자신만의 결핍과 콤플렉스를 가지고 있습니다.</p>
+            </div>
+        </section>
+
+        <section id="characters">
+            <h2>등장인물 소개</h2>
+            <div class="character-grid">
+                <div class="char-card" id="sho-card">
+                    <div class="img-container">
+                        <img src="아라키 쇼이치로.png" alt="아라키 쇼이치로" class="char-img male-img">
+                        <img src="쇼이치로TS.png" alt="쇼이치로 TS" class="char-img ts-img">
+                    </div>
+                    <div class="char-info">
+                        <h3>아라키 쇼이치로 <span class="tag">INTP / 4w5</span></h3>
+                        <p>지적 허세를 부리며 "고독은 나의 친구"라 읊조리는 쿨찐 원작 남주입니다.</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="action-btn heart-btn" onclick="toggleHeart('sho')">속마음 들여다보기</button>
+                        <button class="action-btn ts-btn" onclick="toggleTS()">TS 모습</button>
+                    </div>
+                    <div id="sho" class="inner-heart">
+                        <strong>[결핍: 열등감]</strong> 평범한 자신을 견디지 못해 세상이 날 이해 못 한다고 정신 승리 중입니다. 무의식적으로 화려한 존재가 되고 싶어 하는 결핍이 있습니다.
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <div class="img-container"><img src="시라미네 하루.png" class="char-img"></div>
+                    <div class="char-info">
+                        <h3>시라미네 하루 <span class="tag">ENFJ / 2w3</span></h3>
+                        <p>의욕 과다 덜렁이 천사 반장. 밝은 미소로 주변을 챙깁니다.</p>
+                    </div>
+                    <button class="action-btn heart-btn" onclick="toggleHeart('haru')">속마음 들여다보기</button>
+                    <div id="haru" class="inner-heart">
+                        <strong>[결핍: 애정결핍]</strong> 자존감이 낮아 사람들이 자신을 이상하게 볼까 두려워하며, 관심을 받지 못하면 금방 시무룩해지는 외로움 타는 강아지입니다.
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <div class="img-container"><img src="아리스가와 레이나.png" class="char-img"></div>
+                    <div class="char-info">
+                        <h3>아리스가와 레이나 <span class="tag">ISTJ / 1w9</span></h3>
+                        <p>기품 넘치는 은발 영애. 하지만 국어를 못 하는 허당 기질이 있습니다.</p>
+                    </div>
+                    <button class="action-btn heart-btn" onclick="toggleHeart('reina')">속마음 들여다보기</button>
+                    <div id="reina" class="inner-heart">
+                        <strong>[결핍: 완벽강박]</strong> 완벽하지 않으면 사랑받을 자격이 없다는 강박에 시달립니다. 때문에 남들은 이해할 수 없는 강박적인 루틴을 만들어 자신을 가두고, 이를 해방해 줄 비일상을 동경합니다.
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <div class="img-container"><img src="나나세 시즈카.png" class="char-img"></div>
+                    <div class="char-info">
+                        <h3>나나세 시즈카 <span class="tag">ESTP / 3w2</span></h3>
+                        <p>귀여움을 무기로 이득을 챙기는 요망한 소악마 후배입니다.</p>
+                    </div>
+                    <button class="action-btn heart-btn" onclick="toggleHeart('shizuka')">속마음 들여다보기</button>
+                    <div id="shizuka" class="inner-heart">
+                        <strong>[결핍: 가면증후군]</strong> 귀엽지 않는 나는 사랑받지 못할 거라는 공포가 있으며, 밤마다 공허함을 안고 밤거리를 배회합니다.
+                    </div>
+                </div>
+
+                <div class="char-card">
+                    <div class="img-container"><img src="히이라기 카호.png" class="char-img"></div>
+                    <div class="char-info">
+                        <h3>히이라기 카호 <span class="tag">ISFP / 6w7</span></h3>
+                        <p>거친 말투의 사나운 말티즈. 사실 여리고 정이 많은 츤데레 소꿉친구입니다.</p>
+                    </div>
+                    <button class="action-btn heart-btn" onclick="toggleHeart('kaho')">속마음 들여다보기</button>
+                    <div id="kaho" class="inner-heart">
+                        <strong>[결핍: 나폴레옹 콤플렉스]</strong> 작은 키 때문에 무시당하는 것에 깊은 분노가 있으며, 솔직하지 못해 남을 도와주고도 쏘아붙입니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="world">
+            <h2>세계관 및 주요 배경</h2>
+            <div class="info-box">
+                <h3>🏫 사립 세이카 학원</h3>
+                <ul>
+                    <li> 편차치 70 이상의 일본 진학교. 특이하게 2학기제로 운영합니다.</li>
+                    <li><strong>2-A:</strong> 쇼이치로, 하루, 카호의 교실</li>
+                    <li><strong>2-B:</strong> 레이나의 교실</li>
+	            <li><strong>1-D:</strong> 시즈카의 거점</li>
+                </ul>
+                <div class="shrine-box">
+                    <strong>⛩️ 무스비 타이샤:</strong> 학교 뒷산의 낡은 신사. 유저가 소원을 빌면 쇼이치로가 <strong>TS(여체화)</strong> 됩니다.
+                </div>
+            </div>
+        </section>
+
+        <section id="calendar">
+            <h2>학사 일정 (Academic Calendar)</h2>
+            <div class="calendar-wrapper">
+                <div class="semester-title">🌸 제 1학기: 만남과 설렘의 계절</div>
+                <table class="calendar-table">
+                    <tr><th>3월</th><td><span class="event-tag tag-main">Main Event</span> <span class="event-title">개학과 벚꽃놀이 교류회</span><p class="event-desc">교정의 흐드러진 벚나무 아래서 도시락을 나눠 먹으며 시작되는 새로운 인연.</p></td></tr>
+                    <tr><th>4월</th><td><span class="event-tag tag-study">Academic</span> <span class="event-title">중간고사 (21일~24일) & 방과 후 스터디</span><p class="event-desc">도서관의 정적 속에서 피어나는 미묘한 기류.</p></td></tr>
+                    <tr><th>5월</th><td><span class="event-tag tag-main">Main Event</span> <span class="event-title">세이카 학원 체육대회 (5월 9일)</span><p class="event-desc">2인 3각, 물건 빌리기 경주 중 발생하는 스킨십.</p></td></tr>
+                    <tr><th>6월</th><td><span class="event-tag tag-daily">Daily Life</span> <span class="event-title">방과 후 수영장 청소 당번</span><p class="event-desc">물장난으로 젖은 교복, 그리고 실수로 넘어짐.</p></td></tr>
+                    <tr><th>7월</th><td><span class="event-tag tag-study">Academic</span> <span class="event-title">1학기 기말고사 (2일~5일)</span><p class="event-desc">낙제 위기에 처한 '하루'를 구하기 위한 특별 과외.</p></td></tr>
+                    <tr><th>8월</th><td><span class="event-tag tag-main">Highlight</span> <span class="event-title">여름방학: 바다 합숙 3대 이벤트</span><p class="event-desc">수영복 아르바이트, 담력 시험, 그리고 나츠마츠리.</p></td></tr>
+                </table>
+
+                <div class="semester-title">🍂 제 2학기: 깊어지는 마음과 결실의 계절</div>
+                <table class="calendar-table">
+                    <tr><th>9월</th><td><span class="event-tag tag-daily">Daily Life</span> <span class="event-title">개학 및 문화제 준비 기간</span><p class="event-desc">밤늦게까지 학교에 남아 공유하는 비밀스러운 시간.</p></td></tr>
+                    <tr><th>10월</th><td><span class="event-tag tag-main">Highlight</span> <span class="event-title">문화제: 세이카제 (10월 5일)</span><p class="event-desc">메이드 카페와 후야제 포크댄스의 전설.</p></td></tr>
+                    <tr><th>11월</th><td><span class="event-tag tag-main">Main Event</span> <span class="event-title">교토 수학여행 (6일~9일)</span><p class="event-desc">베개 싸움과 진실 게임으로 드러나는 속마음.</p></td></tr>
+                    <tr><th>12월</th><td><span class="event-tag tag-main">Highlight</span> <span class="event-title">기말고사 및 크리스마스 파티</span><p class="event-desc">12/23 방학식 직후의 화이트 크리스마스 파티.</p></td></tr>
+                    <tr><th>1월</th><td><span class="event-tag tag-daily">Daily Life</span> <span class="event-title">신년 참배 (하츠모우데)</span><p class="event-desc">무스비 타이샤 방문과 히로인들의 기모노 차림.</p></td></tr>
+                    <tr><th>2월</th><td><span class="event-tag tag-climax">Climax</span> <span class="event-title">발렌타인 데이 & 학년 말</span><p class="event-desc">의리인가 진심인가. 지난 1년의 관계에 정의가 내려지는 날.</p></td></tr>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer><p>&copy; 2026 "미소녀 절대 사절합니다!" 제작 위원회</p></footer>
+</div>
+
+<div id="prologue-page">
+    <div class="prologue-nav">
+        <button class="back-btn" onclick="switchTo('wiki')">← 설정 위키로 돌아가기</button>
+        <span style="margin-left: 20px; font-weight: bold; font-size: 1.2rem;">PROLOGUE</span>
+    </div>
+    <div class="webtoon-container">
+        <img src="코믹_001.png" alt="프롤로그 1" class="webtoon-img">
+        <img src="코믹_002.png" alt="프롤로그 2" class="webtoon-img">
+    </div>
+    <div style="text-align: center; padding: 50px;">
+        <button class="back-btn" onclick="switchTo('wiki')">메인으로 돌아가기</button>
+    </div>
+</div>
+
+<script>
+    // 화면 전환 로직
+    function switchTo(page) {
+        if (page === 'prologue') {
+            document.getElementById('wiki-page').style.display = 'none';
+            document.getElementById('prologue-page').style.display = 'block';
+            window.scrollTo(0, 0);
+        } else {
+            document.getElementById('wiki-page').style.display = 'block';
+            document.getElementById('prologue-page').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+    }
+
+    // 캐릭터 속마음 토글
+    function toggleHeart(id) {
+        const content = document.getElementById(id);
+        content.style.display = (content.style.display === "block") ? "none" : "block";
+    }
+
+    // 쇼이치로 TS 전환
+    function toggleTS() {
+        const card = document.getElementById('sho-card');
+        card.classList.toggle('ts-active');
+        const btn = document.querySelector('.ts-btn');
+        btn.textContent = card.classList.contains('ts-active') ? "원래대로" : "TS 모습";
+    }
+</script>
+
+</body>
+</html>
